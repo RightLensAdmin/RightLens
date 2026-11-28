@@ -1,4 +1,4 @@
-const CACHE='rightlens-v33-wordup-reference-clarity';
+const CACHE='rightlens-v38-founding-discovery';
 const CORE=['/verses.json','/rvu.json','/names.json','/hero.jpg','/icon-192.png','/icon-512.png','/manifest.json'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -8,6 +8,9 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  const assets=[...html.matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/g)].map(m=>m[1]);
  if(!assets.some(a=>a.endsWith('.js')))throw Error('Compiled app unavailable');
  await cache.addAll([...CORE,...new Set(assets)]);
+ const list=await fetch('/bible/books.json',{cache:'reload'});if(!list.ok)throw Error('Bible list unavailable');const books=await list.clone().json();if(books.length!==66)throw Error('Incomplete Bible list');await cache.put('/bible/books.json',list);
+ const paths=books.flatMap(b=>['bsb','kjv'].map(v=>'/bible/'+v+'-'+b.toLowerCase().replace(/ /g,'-')+'.json'));
+ for(let i=0;i<paths.length;i+=8)await cache.addAll(paths.slice(i,i+8));
  await cache.put('/',page);
  await self.skipWaiting();
 })()));
