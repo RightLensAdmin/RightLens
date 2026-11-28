@@ -616,7 +616,7 @@ const wordUpApplications={
     ]
   ]
 };
-wordUpApplications['Oil Poured Out']=[['worship','receive grace to pour out their love, praise and strength before You, as a fragrant offering through Christ; let the poetic image of perfume poured out inspire devotion (Song of Solomon 1:3; Ephesians 5:2; Hebrews 13:15)']];
+wordUpApplications['Oil Poured Out']=[['worship','receive grace to pour out their love, praise and strength before You, as a fragrant offering through Christ; let the poetic image of perfume poured out inspire devotion (Song of Solomon 1:3; Ephesians 5:2)']];
 wordUpApplications['Tree Planted by the Waters']=[['endurance','receive strength from You as they trust in You through dry seasons, like a tree rooted beside water (Jeremiah 17:7–8)']];
 wordUpApplications['Flourishing Palm Tree']=[['maturity','receive enduring fruitfulness through Your sustaining presence, even in later years (Psalm 92:12–15)']];
 wordUpApplications['A Watered Garden']=[['love','receive Your guidance and strength as they extend compassionate care to those in need (Isaiah 58:7–11)']];
@@ -639,14 +639,14 @@ function wordUpBroadMatches(request){return broadPrayerTopics.map(([terms],i)=>t
 function wordUpBroadIdentityWeight(request,label){return wordUpBroadMatches(request).reduce((sum,i)=>sum+((broadIdentityLinks[i]||[]).includes(label)?36:0),0);}
 function broadPrayerApplications(request){return wordUpBroadMatches(request).map(i=>{const [,phrase,ref]=broadPrayerTopics[i];return 'May You '+phrase+' ('+ref+').';});}
 const releaseApplications={
- 'Those Who Hope in the Lord':'receive renewed strength from You when their own strength is diminished (Isaiah 40:29–31)',
+ 'Those Who Hope in the Lord':'wait upon You with confidence, receiving strength to continue when their own strength is diminished (Isaiah 40:29–31)',
  'Sheep of His Pasture':'know Your shepherding care, receive provision and rest, and find peace in Your presence (Psalm 23:1–4; Psalm 100:3)',
  'Those Comforted by God':'receive comfort from You, the Father of compassion, amid suffering and distress (2 Corinthians 1:3–4)',
- 'Prisoners of Hope':'receive peace from You, the God of hope, amid uncertainty (Zechariah 9:12; Romans 15:13)',
+ 'Prisoners of Hope':'take refuge in You amid uncertainty, drawing encouragement from Your call to the prisoners of hope to return to their stronghold (Zechariah 9:12; Romans 15:13)',
  'Beloved Children':'receive Your love through Christ and reflect that love in their relationships (Ephesians 5:1–2)',
  'Blessed Peacemakers':'receive wisdom and grace to pursue peace wherever possible (Matthew 5:9; Romans 12:18)',
  'Merciful':'receive Your mercy and extend compassion without excusing harm (Matthew 5:7; Ephesians 4:32)',
- 'Beloved':'find assurance in Your love in Christ amid suffering (Romans 8:38–39)',
+ 'Beloved':'receive the grace and peace with which Paul greets those loved by God and called to be saints, assured that suffering cannot separate them from Christ’s love (Romans 1:7; Romans 8:38–39)',
  'Circumcision Who Worship by the Spirit':'worship by Your Spirit, glorying in Christ rather than relying on human strength (Philippians 3:3)',
  'Those Who Offer a Sacrifice of Praise':'offer praise through Jesus, the fruit of lips confessing Your name (Hebrews 13:15)',
  'Fragrance of Christ':'reflect the love of Christ who gave Himself as a fragrant offering (2 Corinthians 2:15; Ephesians 5:2)',
@@ -654,8 +654,8 @@ const releaseApplications={
  'Repairer of Broken Walls':'receive wisdom and compassion to pursue restoration where reconciliation is possible (Isaiah 58:12; Romans 12:18)',
  'Those Who Mourn':'receive Your comfort in sorrow, trusting Your compassion (Matthew 5:4; 2 Corinthians 1:3–4)',
  'Free in Christ':'receive strength through Christ to seek freedom from destructive habits and welcome wise support (Galatians 5:1, 13)',
- 'A People the Lord Has Blessed':'find encouragement in Your promise of restoration to Your people, and receive Your compassion in suffering (Isaiah 61:1–9)',
- 'Bold in Hope':'receive courage through the hope of the new covenant in Christ, even when circumstances are difficult (2 Corinthians 3:12–18)',
+ 'A People the Lord Has Blessed':'draw encouragement from Isaiah’s vision of a restored people recognized as blessed by You, trusting Your compassion without presuming a particular outcome (Isaiah 61:1–9)',
+ 'Bold in Hope':'speak with courage born of the hope of the new covenant in Christ, even when circumstances are difficult (2 Corinthians 3:12–18)',
  'Children of Wisdom':'receive wisdom that bears fruit in faithful living, and grant those providing care discernment and compassion (Luke 7:35; James 1:5)',
  'Those Being Transformed':'behold Your glory in Christ and be transformed by Your Spirit into His likeness, growing spiritually as their life increasingly reflects Him (2 Corinthians 3:18)',
  'Those Rooted and Built Up in Christ':'receive strength to remain rooted in Christ, walk in Him with obedient faith, and overflow with thanksgiving as You build them up (Colossians 2:6–7)',
@@ -673,8 +673,8 @@ function wordUpPersonalContext(request){
  const needs=[[/\b(financially|financial hardship|debt|pay bills|provide for my family)\b/,'financial provision'],[/\b(anxiety|anxious|worried|fear)\b/,'peace amid anxiety'],[/\b(sleep|sleeping|insomnia|sleepless)\b/,'restful sleep'],[/\b(marriage|spouse)\b/,'strength in marriage'],[/\b(family|children)\b/,'care for family'],[/\b(wisdom|decisions|discern)\b/,'wisdom'],[/\b(trust|faith)\b/,'trust in God']].filter(([r])=>has(r)).map(([,v])=>v);
  const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
  if(devotion)return {devotion,intercession,careWisdom,needs,title:'A Fragrant Offering Before the Lord',encouragement:'Your desire to worship and surrender before the Lord reflects a heart devoted to Him. Scripture invites you to offer praise through Christ and give yourself to God as a living sacrifice.',opening:'Father, receive this desire to worship You and surrender their life before You. '};
- if(intercession)return {devotion,intercession,careWisdom,needs,title:'Strength, Healing and Hope for Your Loved One',encouragement:'As you intercede for your loved one, Scripture reveals God’s compassion toward those who suffer, His strength for the weary and His presence in hardship. May these passages encourage you as you pray for healing and peace.',opening:'Father, we lift up the loved one for whom this person is praying. Grant healing, renewed strength and peace, and sustain those who care for them. '};
- if(needs.length>=2)return {devotion,intercession,careWisdom,needs,title:needs.includes('financial provision')?'Trusting God for Provision and Peace':'Seeking God in Every Concern',encouragement:'You have brought '+join(needs)+' before God. These passages invite you to seek His wisdom, care and presence in the concerns you have shared.',opening:'Father, we bring before You their desire for '+join(needs)+'. '};
+ if(intercession)return {devotion,intercession,careWisdom,needs,title:'Strength, Healing and Hope for Your Loved One',encouragement:'As you intercede for your loved one, Scripture reveals God’s compassion toward those who suffer, His strength for the weary and His presence in hardship. May these passages encourage you as you pray for healing and peace.',opening:'Father, we lift up the loved one for whom this person is praying. '};
+ if(needs.length>=2)return {devotion,intercession,careWisdom,needs,title:needs.includes('financial provision')?'Trusting God for Provision and Peace':'Seeking God in Every Concern',encouragement:'You have brought before God your need for '+join(needs)+'. These passages invite you to seek His wisdom, care and presence in the concerns you have shared.',opening:'Father, we bring before You their desire for '+join(needs.map(v=>v==='trust in God'?'trust in You':v))+'. '};
  return {devotion,intercession,careWisdom,needs};
 }
 function wordUpPersonalApplication(n,context,request){
@@ -683,7 +683,7 @@ function wordUpPersonalApplication(n,context,request){
  if(n.name==='Those Comforted by God'&&needs.includes('peace amid anxiety'))return 'receive Your compassion in their anxiety and find comfort in Your presence (2 Corinthians 1:3–4)';
  if(n.name==='Beloved Children'&&needs.includes('strength in marriage'))return 'receive Your love through Christ and reflect it in their marriage through patience and faithful care (Ephesians 5:1–2)';
  if(n.name==='Those Who Fear the Lord'&&needs.includes('wisdom'))return 'receive Your instruction and wisdom for the decisions before them (Psalm 25:8–12)';
- if(context.intercession&&n.name==='Those Renewed Day by Day')return 'receive inward renewal from You day by day even when their body is weary, and find hope in Christ amid suffering (2 Corinthians 4:16–18)';
+ if(context.intercession&&n.name==='Those Renewed Day by Day')return 'receive inward renewal from You day by day even when their body is weary, looking beyond present suffering toward what is eternal (2 Corinthians 4:16–18)';
  if(context.intercession&&n.name==='Sheep of His Pasture')return 'know Your shepherding care, receive rest for their weary body and find peace in Your presence through suffering (Psalm 23:1–4; Psalm 100:3)';
  if(context.devotion&&n.name==='Fragrance of Christ')return 'receive the love of Christ and reflect it in a surrendered life of worship, remembering His fragrant offering (2 Corinthians 2:15; Ephesians 5:2)';
  return '';
@@ -697,12 +697,18 @@ function wordUpComposition(request, personal){
  const selected=Object.keys(rows).filter(k=>intents.has(k)).map(k=>rows[k]);
  const join=a=>a.length<2?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
  if(personal.devotion)return {...personal,opening:'Father, receive this person’s worship and their desire to surrender their life to You. ',closing:'Let their love and praise flow through Christ, and sustain their devotion by Your Spirit.'};
- if(personal.intercession)return {...personal,closing:'Renew their loved one’s strength, sustain their hope, and grant peace to them and those who care for them.'};
- if(personal.opening)return {...personal,closing:'Grant '+join(personal.needs)+' as they seek You.'};
+ if(personal.intercession)return {...personal,closing:'Grant peace to the person praying and to the caregivers as they support the loved one.'};
+ if(personal.opening)return {...personal,closing:'Grant '+join(personal.needs.map(v=>v==='trust in God'?'trust in You':v))+' as they seek You.'};
  if(!selected.length)return personal;
  const desires=join(selected.map(r=>r[1]));
  const reader=desires.replace(/Your/g,'God’s').replace(/to You\b/g,'to God');
  return {...personal,focused:true,title:join(selected.map(r=>r[0])),encouragement:(gratitude?'Your gratitude for God’s faithfulness accompanies a desire to ':'You have expressed a desire to ')+reader+'. May Scripture and these biblical identities encourage you to walk faithfully with Christ.',opening:'Father, '+(gratitude?'we thank You for Your faithfulness in this person’s life. ':'')+'We bring before You their desire to '+desires+'. ',closing:'Give them '+join([...selected.map(r=>r[2]),...(gratitude?['a heart that remembers Your goodness']:[])])+'.'};
+}
+function wordUpReferenceCovered(ref,application){
+ const normalize=x=>x.replace(/[–—]/g,'-');
+ const r=normalize(ref).match(/^(.+?)\s+(\d+):(\d+)/); if(!r)return application.includes(ref);
+ const pattern=/(?:[1-3] )?[A-Za-z]+(?: of [A-Za-z]+)*\s+\d+:\d+(?:-\d+)?/g;
+ return [...normalize(application).matchAll(pattern)].some(([v])=>{const m=v.match(/^(.+?)\s+(\d+):(\d+)(?:-(\d+))?$/);return m&&m[1]===r[1]&&m[2]===r[2]&&+m[3]<=+r[3]&&+(m[4]||m[3])>=+r[3];});
 }
 function prayerReply(entry){
  const personal=wordUpComposition(entry.request||'',wordUpPersonalContext(entry.request||''));
@@ -719,30 +725,43 @@ function prayerReply(entry){
  const extraTopics=(entry.topics||[entry.topic,entry.secondary].filter(Boolean)).filter(t=>t!==entry.topic);
  const secondary=extraTopics.length?', as well as '+extraTopics.map(t=>topicText[t]).filter(Boolean).join(', '):'';
  const celebrating=entry.topic==='celebration';
- const intercession=/\b(my loved one|my child|my son|my daughter|my wife|my husband|my friend)\b/i.test(requestText);
- const identityPhrase=names.length?(intercession?'For the loved one and those praying for them, let these biblical identities offer encouragement in Christ. ':'Remind this person that their identity is rooted in You. ')+names.map((n,i)=>{
+ const intercession=personal.intercession||/\b(my loved one|my child|my son|my daughter|my wife|my husband|my friend|my mother|my father|my brother|my sister)\b/i.test(requestText);
+ const identityPhrase=names.length?(intercession?'For the loved one, let these biblical identities offer encouragement in Christ. ':'Remind this person that their identity is rooted in You. ')+names.map((n,i)=>{
   const label=n.name;
   const applicationIntents=new Set(intents);
   if(n.name==='Oil Poured Out'&&/\b(praise|worship|devotion)\b/i.test(requestText))applicationIntents.add('worship');
   if(n.name==='Tree Planted by the Waters'&&/\b(drought|dry season)\b/i.test(requestText))applicationIntents.add('endurance');
   if(n.name==='Flourishing Palm Tree'&&/\b(old age|later years|flourish)\b/i.test(requestText))applicationIntents.add('maturity');
-  const application=wordUpPersonalApplication(n,personal,requestText)||wordUpApplication(n,applicationIntents)||releaseApplications[n.name];
+  let application=wordUpPersonalApplication(n,personal,requestText)||wordUpApplication(n,applicationIntents)||releaseApplications[n.name];
+  if(application&&n.ref&&!wordUpReferenceCovered(n.ref,application)) application=application+'; let this identity be understood in its biblical context ('+n.ref+')';
+  // Each identity clause explicitly names its recipient; local pronouns refer to that recipient.
+  const recipient=intercession?'the loved one':'them';
   if(application){
-   if(i===0)return 'As '+label+', help them '+application+'. ';
-   if(i===1)return 'Teach them to live as '+label+'; help them '+application+'. ';
-   if(i===2)return 'Let the identity of '+label+' encourage their heart; help them '+application+'. ';
-   return 'Strengthen them to walk as '+label+'; help them '+application+'. ';
+   if(i===0)return 'As '+label+', help '+recipient+' '+application+'. ';
+   if(i===1)return 'Teach '+recipient+' to live as '+label+'; help them '+application+'. ';
+   if(i===2)return 'Let the identity of '+label+' encourage '+(intercession?'the loved one’s':'their')+' heart; help '+recipient+' '+application+'. ';
+   return 'Strengthen '+recipient+' to walk as '+label+'; help them '+application+'. ';
   }
   if(i===0)return 'As '+label+', help them rest in Your truth. ';
-  if(i===1)return 'Teach them to live as '+label+'. ';
+  if(i===1)return 'Teach '+recipient+' to live as '+label+'. ';
   if(i===2)return 'Let the name '+label+' encourage their heart. ';
-  return 'Strengthen them to walk as '+label+'. ';
+  return 'Strengthen '+recipient+' to walk as '+label+'. ';
  }).join(''):'';
  const spiritPhrase=celebrating?'Holy Spirit, increase their joy in Your presence and help them share Your goodness with others. ':names.some(n=>/friend|beloved|loved one/i.test(n.name))?'Holy Spirit, increase the awareness of Your presence in their life; let them know Your friendship and know themselves as beloved. ': 'Holy Spirit, make Your presence known and guide them into Your truth. ';
  const mercyPhrase=celebrating?'Through Jesus Christ, thank You for mercy, kindness, and the beauty of Your grace. ':(entry.topics||[entry.topic,entry.secondary]).includes('forgiveness')?'Through the blood of Jesus, remind them of the mercy and forgiveness You offer. Let Your kindness bring restoration and Your grace bring beauty. ':'Through Jesus Christ, let Your mercy and kindness bring hope, and Your grace guide each step. ';
- const broadApplication=broadPrayerApplications(entry.request||'').filter(x=>(!personal.careWisdom||!x.includes('James 1:5'))&&(!identityPhrase.includes('James 1:5')||!x.includes('James 1:5'))&&(!personal.focused||!x.includes('Psalm 107:1'))).join(' ')+(personal.careWisdom?' Grant their doctors wisdom, discernment and compassion as they seek effective treatment (James 1:5).':'');
- const prayer=personal.opening?personal.opening+identityPhrase+(personal.devotion?'Receive their praise through Jesus Christ (Hebrews 13:15).':personal.careWisdom||personal.focused?'':esc(entry.prayer||'')):celebrating?'Father, we rejoice with this person in Your goodness and faithfulness. '+identityPhrase+esc(entry.prayer||'Let thanksgiving and praise fill their heart.'): 'Father, '+(intercession?'we lift up the loved one mentioned in this prayer. We bring ':'we bring ')+(contextualSubject?'their desire to '+contextualSubject+(entry.topic!=='general'?', alongside '+subject+secondary:''):subject+secondary)+' before You. '+identityPhrase+esc(entry.prayer||'Give wisdom, courage, and hope for the next step.');
- return `<div class="prayer-reply"><span class="eyebrow dark">YOUR WORDUP</span><h3>${esc(personal.title||entry.title)}</h3><p>${personal.encouragement?esc(personal.encouragement):celebrating?'As you give thanks for God’s blessings, these passages invite you to remember His goodness, grow in faith, and share His love.':'As you bring '+esc(subject.replace('Your blessings','God’s blessings'))+' before God, these passages offer a place to find strength, courage, and hope.'} Read them in context and take time to reflect on what they say.</p><h4>Scripture for your prayer</h4><div class="prayer-scriptures">${entry.refs.map(ref=>`<div class="prayer-scripture"><strong>${esc(ref)}</strong> ${passageLink(ref)} <span class="bible-prayer-verse" data-bible-ref="${esc(ref)}"></span></div>`).join('')}</div><h4>Names God calls His people</h4><p>Explore these names and their biblical context:</p><div class="prayer-name-chips">${names.map(n=>n.ref?`<button type="button" class="prayer-name-chip" data-name-ref="${esc(n.ref.split(/\s*&\s*/)[0])}" title="Read ${esc(n.ref)}">${esc(n.name)} <small>${esc(n.ref)}${n.kind?` · ${esc(n.kind)} application`:""}</small></button>`:`<span class="prayer-name-chip">${esc(n.name)}</span>`).join('')}</div><p><strong>Biblical identities for reflection:</strong> ${nameText} <strong>(and much more!)</strong></p><button class="subtle" data-go-names>Explore Your Name →</button><h4>A prayer for you</h4><p>${esc(prayer+' '+broadApplication+' '+spiritPhrase+mercyPhrase+(personal.closing?personal.closing+" In Jesus' name, amen.":celebrating?'May their gratitude grow, their joy be contagious, and their life give You glory. In Jesus\' name, amen.':'Give them strength, courage, and hope as they seek You. In Jesus\' name, amen.'))}</p><p>Thank you for sharing your prayer. For follow-up, contact <a href="mailto:prayerformvolunteer@gmail.com">prayerformvolunteer@gmail.com</a>.</p></div>`;
+ const broadApplication=broadPrayerApplications(entry.request||'').filter(x=>{
+  if(personal.careWisdom&&x.includes('James 1:5'))return false;
+  if(identityPhrase.includes('James 1:5')&&x.includes('James 1:5'))return false;
+  if(personal.focused&&x.includes('Psalm 107:1'))return false;
+  if(personal.devotion&&/praise|worship|surrender/i.test(x))return false;
+  if(personal.intercession&&/Psalm 4:8|Psalm 34:18/.test(x))return false;
+  if(personal.needs.includes('financial provision')&&((x.includes('Psalm 34:18')&&identityPhrase.includes('Those Comforted by God'))||(x.includes('Ephesians 5:21')&&identityPhrase.includes('Beloved Children'))||(x.includes('James 1:5')&&identityPhrase.includes('Those Who Fear the Lord'))||(x.includes('Matthew 6:11')&&identityPhrase.includes('Sheep of His Pasture'))))return false;
+  return true;
+ }).join(' ')+(personal.careWisdom?' Grant the loved one’s doctors wisdom, discernment and compassion as they seek effective treatment (James 1:5).':'');
+ const finalSpirit=intercession?'Holy Spirit, make Your presence known to the loved one. ':spiritPhrase;
+ const finalMercy=intercession?'Through Jesus Christ, let Your mercy be known in this season. ':mercyPhrase;
+ const prayer=personal.opening?personal.opening+identityPhrase+(personal.devotion||personal.intercession||personal.focused||(personal.needs.includes('financial provision')&&names.some(n=>n.name==='Sheep of His Pasture'))?'':entry.prayer||''):celebrating?'Father, we rejoice with this person in Your goodness and faithfulness. '+identityPhrase+esc(entry.prayer||'Let thanksgiving and praise fill their heart.'): 'Father, '+(intercession?'we lift up the loved one mentioned in this prayer. We bring ':'we bring ')+(contextualSubject?'their desire to '+contextualSubject+(entry.topic!=='general'?', alongside '+subject+secondary:''):subject+secondary)+' before You. '+identityPhrase+esc(entry.prayer||'Give wisdom, courage, and hope for the next step.');
+ return `<div class="prayer-reply"><span class="eyebrow dark">YOUR WORDUP</span><h3>${esc(personal.title||entry.title)}</h3><p>${personal.encouragement?esc(personal.encouragement):celebrating?'As you give thanks for God’s blessings, these passages invite you to remember His goodness, grow in faith, and share His love.':'As you bring '+esc(subject.replace('Your blessings','God’s blessings'))+' before God, these passages offer a place to find strength, courage, and hope.'} Read them in context and take time to reflect on what they say.</p><h4>Scripture for your prayer</h4><div class="prayer-scriptures">${entry.refs.map(ref=>`<div class="prayer-scripture"><strong>${esc(ref)}</strong> ${passageLink(ref)} <span class="bible-prayer-verse" data-bible-ref="${esc(ref)}"></span></div>`).join('')}</div><h4>Names God calls His people</h4><p>Explore these names and their biblical context:</p><div class="prayer-name-chips">${names.map(n=>n.ref?`<button type="button" class="prayer-name-chip" data-name-ref="${esc(n.ref.split(/\s*&\s*/)[0])}" title="Read ${esc(n.ref)}">${esc(n.name)} <small>${esc(n.ref)}${n.kind?` · ${esc(n.kind)} application`:""}</small></button>`:`<span class="prayer-name-chip">${esc(n.name)}</span>`).join('')}</div><p><strong>Biblical identities for reflection:</strong> ${nameText} <strong>(and much more!)</strong></p><button class="subtle" data-go-names>Explore Your Name →</button><h4>A prayer for you</h4><p>${esc(prayer+' '+broadApplication+' '+finalSpirit+finalMercy+(personal.closing?personal.closing+" In Jesus' name, amen.":celebrating?'May their gratitude grow, their joy be contagious, and their life give You glory. In Jesus\' name, amen.':'Give them strength, courage, and hope as they seek You. In Jesus\' name, amen.'))}</p><p>Thank you for sharing your prayer. For follow-up, contact <a href="mailto:prayerformvolunteer@gmail.com">prayerformvolunteer@gmail.com</a>.</p></div>`;
 }
 const prayerSavePref='rl-save-prayers-opt-in-v1';
 let prayerJournalOpen=false;
