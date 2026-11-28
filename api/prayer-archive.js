@@ -19,12 +19,12 @@ export default async function handler(req,res){
   if(!user||!pass)return res.status(503).json({error:'Email service not configured'});
   const id=randomUUID(),time=new Date().toISOString();
   const transport=nodemailer.createTransport({host:'smtp.gmail.com',port:465,secure:true,auth:{user,pass},connectionTimeout:12000,greetingTimeout:12000,socketTimeout:20000});
-  const full=`Submission ID: ${id}\nTimestamp (UTC): ${time}\n\nORIGINAL PRAYER REQUEST\n${request}\n\nCOMPLETE DISPLAYED RIGHT-PRAYER WORD\n${response}\n`;
+  const full=`Submission ID: ${id}\nTimestamp (UTC): ${time}\n\nORIGINAL PRAYER REQUEST\n${request}\n\nCOMPLETE DISPLAYED WORDUP\n${response}\n`;
   try{
     // Gmail will retain a copy in Sent; sending to the archive inbox allows a Gmail filter/label.
     await transport.sendMail({from:user,to:archive,subject:`RightLens Prayer Archive | ${id}`,text:full,disableFileAccess:true,disableUrlAccess:true});
   }catch(e){return res.status(502).json({archived:false,error:'Archive email was not accepted'})}
   let copySent=false;
-  if(email){try{await transport.sendMail({from:user,to:email,subject:'Your RightLens Prayer Word',text:`YOUR PRAYER REQUEST\n${request}\n\nYOUR COMPLETE RIGHT-PRAYER WORD\n${response}\n`,disableFileAccess:true,disableUrlAccess:true});copySent=true}catch(e){/* Archive already accepted; report copy separately. */}}
+  if(email){try{await transport.sendMail({from:user,to:email,subject:'Your RightLens WordUp',text:`YOUR PRAYER REQUEST\n${request}\n\nYOUR COMPLETE WORDUP\n${response}\n`,disableFileAccess:true,disableUrlAccess:true});copySent=true}catch(e){/* Archive already accepted; report copy separately. */}}
   return res.status(200).json({archived:true,copySent,id});
 }
